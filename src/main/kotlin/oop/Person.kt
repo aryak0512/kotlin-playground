@@ -1,9 +1,18 @@
 package com.aryak.oop
 
+import java.time.LocalDate
+
 class Person(val name: String = "", val age: Int = 0) {
 
+    var dob: LocalDate = LocalDate.now()
+
+    init {
+        println("Init executed")
+        dob = LocalDate.now().minusYears(age.toLong())
+    }
+
     fun action() {
-        println("Walks")
+        println("Walks and was born at: $dob}")
     }
 }
 
